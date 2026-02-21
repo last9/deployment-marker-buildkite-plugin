@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd)"
+
+# shellcheck source=lib/last9.bash
+source "${DIR}/../lib/last9.bash"
+
+# BUILDKITE_COMMAND_EXIT_STATUS is set by the agent before post-command runs.
+# It reflects whether the step's command succeeded (0) or failed (non-zero).
+#
+# We intentionally do not propagate Last9 API failures as build failures.
+# A telemetry outage should never override the actual deployment result.
+if ! last9_send_deployment_marker "${BUILDKITE_COMMAND_EXIT_STATUS:-0}"; then
+  echo "last9: WARNING: failed to send deployment marker, continuing" >&2
+fi

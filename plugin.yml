@@ -1,0 +1,43 @@
+name: Last9 Deployment Marker
+description: Send deployment change events to Last9 from Buildkite pipelines
+author: https://github.com/last9
+requirements:
+  - curl
+  - jq
+configuration:
+  properties:
+    refresh_token:
+      type: string
+      description: Last9 API refresh token for authentication
+    org_slug:
+      type: string
+      description: Last9 organization slug identifier
+    env:
+      type: string
+      description: Deployment environment (e.g. production, staging)
+    service:
+      type: string
+      description: APM service name to correlate in Last9 (defaults to pipeline slug)
+    event_name:
+      type: string
+      description: "Label for the change event (default: deployment)"
+    data_source_name:
+      type: string
+      description: Last9 cluster or data source name to associate the event with
+    api_base_url:
+      type: string
+      description: "Last9 API base URL (default: https://app.last9.io)"
+    max_retry_attempts:
+      type: integer
+      description: "Maximum number of API call retry attempts (default: 3)"
+    retry_backoff_ms:
+      type: integer
+      description: "Initial backoff in milliseconds for retries (default: 1000)"
+    max_retry_backoff_ms:
+      type: integer
+      description: "Maximum backoff cap in milliseconds for retries (default: 30000)"
+  required:
+    - refresh_token
+    - org_slug
+    - env
+  additionalProperties: false

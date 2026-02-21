@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Plugin Linter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint plugin.yml
+        run: |
+          docker run --rm \
+            --volume "${PWD}:/plugin:ro" \
+            buildkite/plugin-linter:latest \
+            --id last9/deployment-marker
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y bats jq
+      - name: Run bats tests
+        run: bats tests/

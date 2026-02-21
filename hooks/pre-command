@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd)"
+
+# shellcheck source=lib/last9.bash
+source "${DIR}/../lib/last9.bash"
+
+LAST9_DEPLOYMENT_START_MS=$(date +%s%3N)
+export LAST9_DEPLOYMENT_START_MS
+
+echo "last9: deployment started at ${LAST9_DEPLOYMENT_START_MS}ms"
+
+if ! last9_send_start_marker; then
+  echo "last9: WARNING: failed to send deployment start marker, continuing" >&2
+fi
