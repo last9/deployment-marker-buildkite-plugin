@@ -68,6 +68,10 @@ Empty values are omitted. `result` and `duration_ms` are only present on the sto
 
 `curl` and `jq` — both available on standard Buildkite agent images.
 
+## Documentation
+
+Full documentation at [last9.io/docs/integrations/ci-cd/buildkite](https://last9.io/docs/integrations/ci-cd/buildkite).
+
 ## Related
 
 - [last9/deployment-marker-action](https://github.com/last9/deployment-marker-action) — same thing for GitHub Actions
