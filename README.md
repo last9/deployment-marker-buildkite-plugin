@@ -1,5 +1,7 @@
 # Last9 Deployment Marker — Buildkite Plugin
 
+[![CI](https://github.com/last9/deployment-marker-buildkite-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/last9/deployment-marker-buildkite-plugin/actions/workflows/ci.yml)
+
 Sends deployment events to [Last9](https://last9.io) from Buildkite pipelines so you can correlate releases with errors, latency shifts, and APDEX changes on your dashboards.
 
 ```yaml
