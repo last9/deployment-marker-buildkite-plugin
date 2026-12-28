@@ -52,6 +52,7 @@ Every event includes the deployment outcome plus the full Buildkite context auto
 | `branch` | `BUILDKITE_BRANCH` |
 | `tag` | `BUILDKITE_TAG` |
 | `commit_message` | `BUILDKITE_MESSAGE` |
+| `summary` | `BUILDKITE_MESSAGE` on one line: lines trimmed, blank lines dropped, joined with `; `, truncated to 512 characters (ending in `…`) |
 | `actor` | `BUILDKITE_BUILD_CREATOR` (falls back to `BUILDKITE_BUILD_AUTHOR`) |
 | `step_label` | `BUILDKITE_LABEL` |
 | `step_key` | `BUILDKITE_STEP_KEY` |
