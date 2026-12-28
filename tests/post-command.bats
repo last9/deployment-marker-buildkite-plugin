@@ -66,8 +66,30 @@ setup() {
   [ "$(echo "${result}" | jq -r '.source')" = "webhook" ]
   [ "$(echo "${result}" | jq -r '.retry_count')" = "0" ]
   [ "$(echo "${result}" | jq -r '.triggered_from_build_id')" = "parent-build-id" ]
+  [ "$(echo "${result}" | jq -r '.commit_message')" = "feat: new deployment" ]
+  [ "$(echo "${result}" | jq -r '.summary')" = "feat: new deployment" ]
   # rebuilt_from_build_id is empty so should be omitted
   [ "$(echo "${result}" | jq 'has("rebuilt_from_build_id")')" = "false" ]
+}
+
+@test "last9_build_attributes normalizes multiline BUILDKITE_MESSAGE into summary" {
+  export BUILDKITE_MESSAGE=$'feat: deploy api\r\n\r\n  switch to pool v2  \nwith canary'
+  result=$(last9_build_attributes "my-service" "staging" "success")
+  [ "$(echo "${result}" | jq -r '.summary')" = "feat: deploy api; switch to pool v2; with canary" ]
+}
+
+@test "last9_build_attributes truncates summary longer than 512 characters" {
+  export BUILDKITE_MESSAGE="$(printf 'a%.0s' {1..520})"
+  result=$(last9_build_attributes "my-service" "staging" "success")
+  summary=$(echo "${result}" | jq -r '.summary')
+  [ "$(echo "${result}" | jq -r '.summary | length')" = "512" ]
+  [[ "${summary}" == *"…" ]]
+}
+
+@test "last9_build_attributes omits summary when BUILDKITE_MESSAGE is empty" {
+  export BUILDKITE_MESSAGE=""
+  result=$(last9_build_attributes "my-service" "staging" "success")
+  [ "$(echo "${result}" | jq 'has("summary")')" = "false" ]
 }
 
 @test "last9_build_attributes includes duration_ms when provided" {
