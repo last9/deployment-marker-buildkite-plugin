@@ -86,8 +86,28 @@ setup() {
   [[ "${summary}" == *"…" ]]
 }
 
+@test "last9_build_attributes keeps summary of exactly 512 characters intact" {
+  export BUILDKITE_MESSAGE="$(printf 'a%.0s' {1..512})"
+  result=$(last9_build_attributes "my-service" "staging" "success")
+  [ "$(echo "${result}" | jq -r '.summary')" = "${BUILDKITE_MESSAGE}" ]
+}
+
+@test "last9_build_attributes truncates multibyte summary by characters, not bytes" {
+  export BUILDKITE_MESSAGE="$(printf 'é%.0s' {1..520})"
+  result=$(last9_build_attributes "my-service" "staging" "success")
+  summary=$(echo "${result}" | jq -r '.summary')
+  [ "$(echo "${result}" | jq -r '.summary | length')" = "512" ]
+  [[ "${summary}" == *"é…" ]]
+}
+
 @test "last9_build_attributes omits summary when BUILDKITE_MESSAGE is empty" {
   export BUILDKITE_MESSAGE=""
+  result=$(last9_build_attributes "my-service" "staging" "success")
+  [ "$(echo "${result}" | jq 'has("summary")')" = "false" ]
+}
+
+@test "last9_build_attributes omits summary when BUILDKITE_MESSAGE is only whitespace" {
+  export BUILDKITE_MESSAGE=$' \r\n\t\n  '
   result=$(last9_build_attributes "my-service" "staging" "success")
   [ "$(echo "${result}" | jq 'has("summary")')" = "false" ]
 }
