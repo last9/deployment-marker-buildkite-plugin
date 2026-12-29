@@ -85,6 +85,13 @@ last9_build_attributes() {
       branch:                   $branch,
       tag:                      $tag,
       commit_message:           $commit_msg,
+      summary:                  ($commit_msg
+                                  | gsub("\r\n?"; "\n")
+                                  | split("\n")
+                                  | map(gsub("^\\s+|\\s+$"; ""))
+                                  | map(select(length > 0))
+                                  | join("; ")
+                                  | if length > 512 then (.[0:511] + "…") else . end),
       actor:                    $actor,
       step_label:               $step_label,
       step_key:                 $step_key,
