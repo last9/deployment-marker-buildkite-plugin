@@ -9,7 +9,7 @@ steps:
   - label: ":rocket: Deploy"
     command: ./deploy.sh
     plugins:
-      - last9/deployment-marker#v1.0.0:
+      - last9/deployment-marker#v1.1.0:
           refresh_token: "${LAST9_REFRESH_TOKEN}"
           org_slug: "your-org"
           env: "production"
